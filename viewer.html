@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPFS Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="vendor/sqljs/sql-wasm-browser.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="file-toolbar">
+        <span id="originLabel">Inspecting page origin...</span>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Filter files">
+      </div>
+      <div id="opfsActions" class="opfs-actions">
+        <button id="newFileButton" type="button">New File</button>
+        <button id="newFolderButton" type="button">New Folder</button>
+        <button id="uploadFileButton" type="button">Add File</button>
+        <button id="downloadFileButton" type="button">Download</button>
+        <button id="deletePathButton" type="button">Delete</button>
+        <input id="uploadFileInput" type="file" hidden>
+      </div>
+      <div id="tree" class="tree" aria-label="OPFS files"></div>
+      <div id="statusBar" class="status-bar">Ready</div>
+    </aside>
+
+    <section class="preview">
+      <div id="previewBody" class="preview-body empty-state">
+        OPFS files for the inspected origin will appear here.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,707 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #eef1f5;
+  --border: #d6dbe3;
+  --text: #1e2329;
+  --muted: #697381;
+  --accent: #0b6bcb;
+  --accent-soft: #dcebff;
+  --danger: #b42318;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --panel: #1f2328;
+    --panel-2: #2a3037;
+    --border: #363e48;
+    --text: #edf1f5;
+    --muted: #9aa4b2;
+    --accent: #6ab0ff;
+    --accent-soft: #183b61;
+    --danger: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  min-height: 30px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.icon-button {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+
+.button-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.button-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.danger-button {
+  color: var(--danger);
+}
+
+.app-shell {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 32%) 1fr;
+  overflow: hidden;
+}
+
+.sidebar {
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.file-toolbar {
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.file-toolbar span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.search-row {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-row input {
+  width: 100%;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0 10px;
+}
+
+.opfs-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.opfs-actions[hidden] {
+  display: none;
+}
+
+.opfs-actions button {
+  font-size: 12px;
+}
+
+.tree {
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 0;
+}
+
+.tree-empty {
+  padding: 12px;
+  color: var(--muted);
+}
+
+.tree-row {
+  width: 100%;
+  min-height: 28px;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding: 2px 10px;
+}
+
+.tree-row:hover,
+.tree-row.selected {
+  background: var(--accent-soft);
+}
+
+.tree-row.directory {
+  font-weight: 600;
+}
+
+.tree-icon {
+  color: var(--muted);
+  text-align: center;
+}
+
+.tree-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-badge {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.preview {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preview-body {
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  padding: 14px;
+}
+
+.preview-body.sqlite-preview {
+  overflow: hidden;
+  padding: 0;
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+.inline-preview-header {
+  margin: -4px -4px 10px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.text-preview {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.image-preview {
+  display: grid;
+  place-items: start center;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.markdown-preview {
+  max-width: 880px;
+  line-height: 1.6;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3 {
+  margin: 1em 0 0.35em;
+}
+
+.markdown-preview h1:first-child,
+.markdown-preview h2:first-child,
+.markdown-preview h3:first-child {
+  margin-top: 0;
+}
+
+.markdown-preview code,
+.markdown-preview pre {
+  font-family: var(--mono);
+  background: var(--panel-2);
+  border-radius: 4px;
+}
+
+.markdown-preview code {
+  padding: 1px 4px;
+}
+
+.markdown-preview pre {
+  padding: 10px;
+  overflow: auto;
+}
+
+.sqlite-query {
+  width: 100%;
+  min-height: 128px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px;
+}
+
+.sqlite-workbench {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.sqlite-notice {
+  margin: 0 0 10px;
+}
+
+.sqlite-shell {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.sqlite-object-panel {
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.sqlite-object-header,
+.sqlite-query-header {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.sqlite-object-header h3,
+.sqlite-query-header h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.sqlite-object-header span,
+.sqlite-query-header span {
+  min-width: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sqlite-object-list {
+  min-height: 0;
+  overflow: auto;
+  padding: 5px 0;
+}
+
+.sqlite-object-row {
+  width: 100%;
+  min-height: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  padding: 4px 10px;
+}
+
+.sqlite-object-row:hover {
+  background: var(--accent-soft);
+}
+
+.sqlite-object-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+}
+
+.sqlite-object-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sqlite-main {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(120px, 1fr) auto;
+  overflow: hidden;
+}
+
+.sqlite-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.primary-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.sqlite-result {
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+}
+
+.sqlite-result.crud-mode {
+  overflow: hidden;
+}
+
+.crud-view {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.crud-toolbar {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 10px;
+}
+
+.crud-toolbar strong {
+  margin-right: 8px;
+  font-size: 13px;
+}
+
+.crud-grid {
+  min-height: 0;
+  overflow: auto;
+}
+
+.crud-table th:first-child,
+.crud-table td:first-child {
+  width: 132px;
+  min-width: 132px;
+}
+
+.crud-actions-cell {
+  white-space: nowrap;
+}
+
+.crud-actions-cell button {
+  margin-right: 5px;
+  font-size: 12px;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.result-table th,
+.result-table td {
+  max-width: 420px;
+  border: 1px solid var(--border);
+  padding: 5px 7px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.result-table th {
+  background: var(--panel-2);
+  font-weight: 600;
+}
+
+.sqlite-db-details {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.sqlite-db-details summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  color: var(--muted);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.38);
+  padding: 16px;
+}
+
+.row-modal {
+  width: min(620px, 100%);
+  max-height: min(720px, calc(100vh - 32px));
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 14px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
+}
+
+.row-modal h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.row-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.row-field > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.row-field input[type="text"] {
+  min-width: 0;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0 8px;
+}
+
+.json-modal textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 8px;
+}
+
+.json-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.json-field > span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.null-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meta-table th,
+.meta-table td {
+  border-top: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.meta-table th {
+  width: 180px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin: 0 6px 6px 0;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.status-bar {
+  min-height: 24px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 38% 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sqlite-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(120px, 32%) 1fr;
+  }
+
+  .sqlite-object-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
